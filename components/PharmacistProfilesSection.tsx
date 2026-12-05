@@ -1,67 +1,38 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import {
-  Award,
-  Clock,
+  BadgeCheck,
+  Building2,
+  FileBadge,
   GraduationCap,
-  MapPin,
-  PhoneCall,
+  Hash,
+  ShieldCheck,
   UserCheck,
+  X,
 } from "lucide-react";
-import type {
-  AvailabilityStatus,
-  PharmacistProfile,
-} from "@/lib/data/pharmacists";
+import type { PharmacistProfile } from "@/lib/data/pharmacists";
 import { Reveal } from "./ui/Reveal";
 
 interface PharmacistProfilesSectionProps {
   pharmacists: PharmacistProfile[];
 }
 
-const AVAILABILITY_STYLES: Record<
-  AvailabilityStatus,
-  {
-    bg: string;
-    text: string;
-    ring: string;
-    dot: string;
-    pulse: boolean;
-  }
-> = {
-  "On Duty Now": {
-    bg: "bg-emerald-50",
-    text: "text-emerald-700",
-    ring: "ring-emerald-600/25",
-    dot: "bg-emerald-500",
-    pulse: true,
-  },
-  "Evening Shift": {
-    bg: "bg-amber-50",
-    text: "text-amber-700",
-    ring: "ring-amber-600/25",
-    dot: "bg-amber-500",
-    pulse: false,
-  },
-  "Night Shift": {
-    bg: "bg-indigo-50",
-    text: "text-indigo-700",
-    ring: "ring-indigo-600/25",
-    dot: "bg-indigo-500",
-    pulse: false,
-  },
-  "On Break": {
-    bg: "bg-slate-100",
-    text: "text-slate-700",
-    ring: "ring-slate-400/30",
-    dot: "bg-slate-400",
-    pulse: false,
-  },
-};
-
 export function PharmacistProfilesSection({
   pharmacists,
 }: PharmacistProfilesSectionProps) {
+  const [selectedPharmacist, setSelectedPharmacist] =
+    useState<PharmacistProfile | null>(null);
+
+  useEffect(() => {
+    if (!selectedPharmacist) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedPharmacist(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedPharmacist]);
+
   return (
     <section
       id="pharmacist"
@@ -73,122 +44,197 @@ export function PharmacistProfilesSection({
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-teal-800 ring-1 ring-teal-700/15">
                 <UserCheck className="h-3.5 w-3.5 text-teal-700" />
-                <span>Registered Pharmacy Team</span>
+                <span>Registered Pharmacy Team ({pharmacists.length})</span>
               </div>
               <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                Our Pharmacists &amp; Live Availability
+                Our Registered Pharmacists
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600">
-                Meet Jigayasa Hospital&apos;s licensed pharmacists with their
-                photo, qualifications, counter desk, and current shift status.
+                Verified pharmacy team at Jigayasa Hospital. Click any
+                pharmacist profile card to view their complete registration
+                details in a pop-up.
               </p>
             </div>
-            <a
-              href="#pharmacist-detail"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-teal-200 bg-white px-4 py-2 text-xs font-bold text-teal-800 shadow-sm transition-colors hover:bg-teal-50"
-            >
-              View Full Schedule &amp; Drug License →
-            </a>
           </div>
         </Reveal>
 
-        {/* Normal Profile Cards: Photo on Top, Details Below */}
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {pharmacists.map((pharm, idx) => {
-            const status = AVAILABILITY_STYLES[pharm.availabilityStatus];
-
-            return (
-              <Reveal key={pharm.id} delay={idx * 65}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-md">
-                  {/* Photo Section */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                    <Image
-                      src={pharm.photoUrl}
-                      alt={`${pharm.name} - ${pharm.role}`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span
-                      className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold shadow-sm ring-1 backdrop-blur-md ${status.bg} ${status.text} ${status.ring}`}
-                    >
-                      <span
-                        className={`h-2 w-2 rounded-full ${status.dot} ${
-                          status.pulse ? "animate-pulse-beacon" : ""
-                        }`}
-                      />
-                      {pharm.availabilityStatus}
+        {/* Clean Profile Cards */}
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {pharmacists.map((pharm, idx) => (
+            <Reveal key={pharm.id} delay={idx * 50}>
+              <article
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedPharmacist(pharm)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedPharmacist(pharm);
+                  }
+                }}
+                className="group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-teal-400 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-teal-500"
+              >
+                {/* Top Avatar Banner */}
+                <div className="relative flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-[#f0f7f6] to-white px-5 py-5">
+                  <div
+                    className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${pharm.avatarColor} text-xl font-extrabold tracking-wide text-white shadow-sm transition-transform duration-300 group-hover:scale-105`}
+                  >
+                    {pharm.initials}
+                  </div>
+                  <div className="flex flex-col items-end gap-1.5">
+                    <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-500 ring-1 ring-slate-200">
+                      S.No. #{String(pharm.sNo).padStart(2, "0")}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-600/20">
+                      <BadgeCheck className="h-3.5 w-3.5" />
+                      {pharm.designation}
                     </span>
                   </div>
+                </div>
 
-                  {/* Details Below Photo */}
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-900">
-                        {pharm.name}
-                      </h3>
-                      <p className="text-xs font-bold text-teal-700">
-                        {pharm.role}
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        {pharm.department}
-                      </p>
+                {/* Details Below */}
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-teal-700">
+                      {pharm.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-bold text-teal-700">
+                      {pharm.designation}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      Department: {pharm.department}
+                    </p>
 
-                      <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                        {pharm.bio}
-                      </p>
-
-                      <div className="mt-4 space-y-2 border-t border-slate-100 pt-3.5 text-xs text-slate-700">
-                        <div className="flex items-start gap-2">
-                          <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600" />
-                          <span>{pharm.qualification}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Award className="h-3.5 w-3.5 shrink-0 text-teal-600" />
-                          <span>
-                            {pharm.experienceYears}+ Years Exp • Reg:{" "}
-                            <strong className="font-mono text-slate-900">
-                              {pharm.registrationNo}
-                            </strong>
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Clock className="h-3.5 w-3.5 shrink-0 text-teal-600" />
-                          <span>
-                            {pharm.shiftTiming} ({pharm.workingDays})
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="flex items-center gap-2 truncate">
-                            <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-600" />
-                            <span className="truncate">{pharm.counterDesk}</span>
-                          </span>
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded bg-teal-50 px-2 py-0.5 font-mono text-[11px] font-bold text-teal-800">
-                            <PhoneCall className="h-3 w-3" />
-                            {pharm.extension}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Specialty Badges */}
-                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3.5">
-                      {pharm.specialties.map((spec) => (
-                        <span
-                          key={spec}
-                          className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700"
-                        >
-                          {spec}
-                        </span>
-                      ))}
+                    <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                        <GraduationCap className="h-3.5 w-3.5 text-teal-600" />
+                        {pharm.qualification}
+                      </span>
                     </div>
                   </div>
-                </article>
-              </Reveal>
-            );
-          })}
+
+                  <p className="mt-4 border-t border-slate-100 pt-3 text-[11px] font-bold text-teal-700 opacity-85 transition-opacity group-hover:opacity-100">
+                    Click to view registration details →
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
+
+      {/* Pharmacist Detail Pop-Up Modal */}
+      {selectedPharmacist && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedPharmacist(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="animate-modal-pop relative w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+          >
+            {/* Modal Header */}
+            <div className="relative flex items-center gap-4 bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-700 p-6 text-white">
+              <div
+                className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-gradient-to-br ${selectedPharmacist.avatarColor} text-xl font-extrabold text-white shadow-md`}
+              >
+                {selectedPharmacist.initials}
+              </div>
+
+              <div className="min-w-0 flex-1 pr-8">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold">
+                    S.No. #{String(selectedPharmacist.sNo).padStart(2, "0")}
+                  </span>
+                  <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-100">
+                    {selectedPharmacist.designation}
+                  </span>
+                </div>
+                <h3 className="mt-2 text-2xl font-extrabold tracking-tight">
+                  {selectedPharmacist.name}
+                </h3>
+                <p className="text-xs font-medium text-teal-100 sm:text-sm">
+                  {selectedPharmacist.department} Department • Jigayasa Hospital
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedPharmacist(null)}
+                aria-label="Close pharmacist details"
+                className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white transition-colors hover:bg-white/25"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Modal Body — Real Official Fields Only */}
+            <div className="space-y-4 p-6">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl bg-slate-50 p-3.5">
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-slate-400">
+                    <Hash className="h-3.5 w-3.5 text-teal-600" />
+                    Serial Number
+                  </p>
+                  <p className="mt-1 font-mono text-sm font-bold text-slate-900">
+                    #{String(selectedPharmacist.sNo).padStart(2, "0")}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-50 p-3.5">
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-slate-400">
+                    <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
+                    Designation
+                  </p>
+                  <p className="mt-1 text-sm font-bold text-slate-900">
+                    {selectedPharmacist.designation}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-50 p-3.5">
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-slate-400">
+                    <Building2 className="h-3.5 w-3.5 text-teal-600" />
+                    Department
+                  </p>
+                  <p className="mt-1 text-sm font-bold text-slate-900">
+                    {selectedPharmacist.department}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-50 p-3.5">
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-slate-400">
+                    <GraduationCap className="h-3.5 w-3.5 text-teal-600" />
+                    Qualification
+                  </p>
+                  <p className="mt-1 text-sm font-bold text-slate-900">
+                    {selectedPharmacist.qualification}
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-4">
+                <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                  <FileBadge className="h-3.5 w-3.5" />
+                  Official Registration Number (REG.No.)
+                </p>
+                <p className="mt-1 font-mono text-base font-extrabold text-teal-900">
+                  {selectedPharmacist.registrationNo}
+                </p>
+              </div>
+
+              <div className="flex justify-end pt-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPharmacist(null)}
+                  className="rounded-xl bg-teal-700 px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-teal-800"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

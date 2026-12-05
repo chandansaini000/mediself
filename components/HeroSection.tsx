@@ -27,9 +27,6 @@ export function HeroSection({
   const inStockCount = medicines.filter(
     (m) => m.stockStatus === "In Stock"
   ).length;
-  const onDutyCount = pharmacists.filter(
-    (p) => p.availabilityStatus === "On Duty Now"
-  ).length;
 
   return (
     <section
@@ -51,9 +48,9 @@ export function HeroSection({
 
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
               View live medicine availability, company/manufacturer names,
-              dosage forms, counter locations, and licensed pharmacist profiles
-              with duty schedules. Medicine prices are intentionally omitted for
-              clear clinical reference.
+              dosage forms, counter locations, and our registered pharmacist
+              team. Medicine prices are intentionally omitted for clear clinical
+              reference.
             </p>
 
             {/* Clean Quick Stats */}
@@ -79,7 +76,7 @@ export function HeroSection({
                   <CountUp end={pharmacists.length} />
                 </p>
                 <p className="mt-1 text-xs font-medium text-slate-500">
-                  Pharmacists ({onDutyCount} On Duty)
+                  Registered Pharmacists
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-transform duration-300 hover:-translate-y-0.5">

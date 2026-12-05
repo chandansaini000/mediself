@@ -65,8 +65,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#pharmacist-detail" className="hover:text-teal-700">
-                  Pharmacist Detail &amp; Drug License
+                <a href="#badges-company" className="hover:text-teal-700">
+                  Badges &amp; Company
                 </a>
               </li>
             </ul>

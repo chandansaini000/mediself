@@ -5,6 +5,8 @@ import {
   AlertTriangle,
   Building2,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   FileSpreadsheet,
   LayoutGrid,
   MapPin,
@@ -23,6 +25,8 @@ import { Reveal } from "./ui/Reveal";
 interface InventorySectionProps {
   medicines: MedicineItem[];
 }
+
+const PAGE_SIZE = 20;
 
 const STOCK_BADGE_MAP: Record<
   StockStatus,
@@ -62,10 +66,25 @@ const STOCK_BADGE_MAP: Record<
 };
 
 export function InventorySection({ medicines }: InventorySectionProps) {
-  const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
+  const [viewMode, setViewMode] = useState<"table" | "grid">("table");
+  const [currentPage, setCurrentPage] = useState(1);
   const [activeMedicine, setActiveMedicine] = useState<MedicineItem | null>(
     null
   );
+
+  const totalPages = Math.max(1, Math.ceil(medicines.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PAGE_SIZE;
+  const paginatedMedicines = medicines.slice(startIndex, startIndex + PAGE_SIZE);
+
+  const goToPage = (page: number) => {
+    const next = Math.max(1, Math.min(page, totalPages));
+    setCurrentPage(next);
+    const el = document.getElementById("medicine");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <section id="medicine" className="scroll-mt-24 py-14 sm:py-16 lg:py-20">
@@ -82,9 +101,9 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                 Hospital Medicine Stock &amp; Company Directory
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600">
-                Complete list of Jigayasa Hospital medicines with category
-                badges, company/manufacturer names, stock status, and storage
-                requirements. Click any medicine for full batch details.
+                Showing {PAGE_SIZE} medicines per page with category badges,
+                company/manufacturer names, stock status, and storage details.
+                Click any row or card for batch details.
               </p>
             </div>
 
@@ -97,18 +116,6 @@ export function InventorySection({ medicines }: InventorySectionProps) {
               <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
                 <button
                   type="button"
-                  onClick={() => setViewMode("grid")}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-                    viewMode === "grid"
-                      ? "bg-teal-700 text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <LayoutGrid className="h-3.5 w-3.5" />
-                  <span>Cards</span>
-                </button>
-                <button
-                  type="button"
                   onClick={() => setViewMode("table")}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                     viewMode === "table"
@@ -119,15 +126,140 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                   <TableProperties className="h-3.5 w-3.5" />
                   <span>Table</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("grid")}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+                    viewMode === "grid"
+                      ? "bg-teal-700 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                  <span>Cards</span>
+                </button>
               </div>
             </div>
           </div>
         </Reveal>
 
-        {/* Medicine Cards or Table (No Filter/Search Console) */}
-        {viewMode === "grid" ? (
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {medicines.map((med, idx) => {
+        {/* Range & Page Status */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-500">
+          <p>
+            Showing{" "}
+            <span className="font-bold text-slate-900">
+              {startIndex + 1}–{startIndex + paginatedMedicines.length}
+            </span>{" "}
+            of <span className="font-bold text-slate-900">{medicines.length}</span>{" "}
+            medicines (20 per page)
+          </p>
+          <p className="font-mono text-xs text-teal-800">
+            Page {safePage} of {totalPages}
+          </p>
+        </div>
+
+        {/* Table View (Default) or Cards View — Paginated 20-20 */}
+        {viewMode === "table" ? (
+          <div
+            key={`table-page-${safePage}`}
+            className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm animate-fade-slide-up"
+          >
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[880px] text-left text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th className="px-4 py-3.5 text-center">#</th>
+                    <th className="px-4 py-3.5">Medicine &amp; Salt</th>
+                    <th className="px-4 py-3.5">Company Name</th>
+                    <th className="px-4 py-3.5">Category &amp; Badges</th>
+                    <th className="px-4 py-3.5">Form &amp; Strength</th>
+                    <th className="px-4 py-3.5">Stock Status &amp; Qty</th>
+                    <th className="px-5 py-3.5">Counter &amp; Expiry</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {paginatedMedicines.map((med, idx) => {
+                    const badge = STOCK_BADGE_MAP[med.stockStatus];
+                    return (
+                      <tr
+                        key={med.id}
+                        onClick={() => setActiveMedicine(med)}
+                        className="cursor-pointer transition-colors hover:bg-teal-50/40"
+                      >
+                        <td className="px-4 py-3.5 text-center font-mono text-xs text-slate-400">
+                          {startIndex + idx + 1}
+                        </td>
+                        <td className="px-4 py-3.5">
+                          <span className="font-bold text-slate-900">
+                            {med.name}
+                          </span>
+                          <p className="mt-0.5 text-xs text-slate-500">
+                            {med.genericName}
+                          </p>
+                        </td>
+                        <td className="px-4 py-3.5 text-xs font-semibold text-slate-700">
+                          {med.manufacturer}
+                        </td>
+                        <td className="px-4 py-3.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-bold text-teal-800">
+                              {med.category}
+                            </span>
+                            <span
+                              className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                                med.rxRequired
+                                  ? "bg-slate-900 text-white"
+                                  : "bg-slate-100 text-slate-600"
+                              }`}
+                            >
+                              {med.rxRequired ? "Rx" : "OTC"}
+                            </span>
+                            {med.storage === "Cold Chain (2–8°C)" && (
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-cyan-50 px-2 py-0.5 text-[10px] font-bold text-cyan-700">
+                                <Snowflake className="h-3 w-3" />
+                                2–8°C
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="px-4 py-3.5 text-xs text-slate-700">
+                          <span className="font-semibold">{med.dosageForm}</span>
+                          <span className="block text-[11px] text-slate-500">
+                            {med.strength}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3.5">
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${badge.bg} ${badge.text} ${badge.ring}`}
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${badge.dot}`}
+                            />
+                            {med.stockStatus}
+                          </span>
+                          <p className="mt-1 font-mono text-[11px] text-slate-600">
+                            {med.availableUnits} {med.unitLabel}
+                          </p>
+                        </td>
+                        <td className="px-5 py-3.5 text-xs text-slate-600">
+                          <span className="block">{med.counterLocation}</span>
+                          <span className="font-mono text-[11px] text-slate-400">
+                            Exp: {med.expiryDate}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : (
+          <div
+            key={`grid-page-${safePage}`}
+            className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 animate-fade-slide-up"
+          >
+            {paginatedMedicines.map((med) => {
               const badge = STOCK_BADGE_MAP[med.stockStatus];
               const StatusIcon = badge.Icon;
               const pct = Math.min(
@@ -139,11 +271,9 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                 <article
                   key={med.id}
                   onClick={() => setActiveMedicine(med)}
-                  style={{ animationDelay: `${Math.min(idx * 25, 300)}ms` }}
-                  className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-md animate-fade-slide-up"
+                  className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-md"
                 >
                   <div>
-                    {/* Badges Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-bold text-teal-800 ring-1 ring-teal-700/10">
                         {med.category}
@@ -170,7 +300,6 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                       </div>
                     </div>
 
-                    {/* Medicine Name & Generic Composition */}
                     <div className="mt-3.5">
                       <h3 className="text-base font-bold text-slate-900 transition-colors group-hover:text-teal-700">
                         {med.name}
@@ -180,7 +309,6 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                       </p>
                     </div>
 
-                    {/* Company / Manufacturer Name + Dosage Form */}
                     <div className="mt-3 space-y-1.5">
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                         <Building2 className="h-3.5 w-3.5 shrink-0 text-teal-600" />
@@ -193,7 +321,6 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                     </div>
                   </div>
 
-                  {/* Stock Badge & Counter (NO PRICE) */}
                   <div className="mt-4 border-t border-slate-100 pt-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <span
@@ -230,90 +357,54 @@ export function InventorySection({ medicines }: InventorySectionProps) {
               );
             })}
           </div>
-        ) : (
-          /* Table View */
-          <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm animate-fade-slide-up">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[860px] text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
-                  <tr>
-                    <th className="px-5 py-3.5">Medicine &amp; Salt</th>
-                    <th className="px-4 py-3.5">Company Name</th>
-                    <th className="px-4 py-3.5">Category &amp; Badges</th>
-                    <th className="px-4 py-3.5">Form &amp; Strength</th>
-                    <th className="px-4 py-3.5">Stock Status &amp; Qty</th>
-                    <th className="px-5 py-3.5">Counter &amp; Expiry</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {medicines.map((med) => {
-                    const badge = STOCK_BADGE_MAP[med.stockStatus];
-                    return (
-                      <tr
-                        key={med.id}
-                        onClick={() => setActiveMedicine(med)}
-                        className="cursor-pointer transition-colors hover:bg-teal-50/40"
-                      >
-                        <td className="px-5 py-3.5">
-                          <span className="font-bold text-slate-900">
-                            {med.name}
-                          </span>
-                          <p className="mt-0.5 text-xs text-slate-500">
-                            {med.genericName}
-                          </p>
-                        </td>
-                        <td className="px-4 py-3.5 text-xs font-semibold text-slate-700">
-                          {med.manufacturer}
-                        </td>
-                        <td className="px-4 py-3.5">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-bold text-teal-800">
-                              {med.category}
-                            </span>
-                            <span
-                              className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                                med.rxRequired
-                                  ? "bg-slate-900 text-white"
-                                  : "bg-slate-100 text-slate-600"
-                              }`}
-                            >
-                              {med.rxRequired ? "Rx" : "OTC"}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-4 py-3.5 text-xs text-slate-700">
-                          <span className="font-semibold">{med.dosageForm}</span>
-                          <span className="block text-[11px] text-slate-500">
-                            {med.strength}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3.5">
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${badge.bg} ${badge.text} ${badge.ring}`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${badge.dot}`}
-                            />
-                            {med.stockStatus}
-                          </span>
-                          <p className="mt-1 font-mono text-[11px] text-slate-600">
-                            {med.availableUnits} {med.unitLabel}
-                          </p>
-                        </td>
-                        <td className="px-5 py-3.5 text-xs text-slate-600">
-                          <span className="block">{med.counterLocation}</span>
-                          <span className="font-mono text-[11px] text-slate-400">
-                            Exp: {med.expiryDate}
-                          </span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
         )}
+
+        {/* Pagination Controls (20-20 per page) */}
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 sm:flex-row">
+          <p className="text-xs font-medium text-slate-600">
+            Showing {startIndex + 1}–{startIndex + paginatedMedicines.length} of{" "}
+            {medicines.length} medicines ({PAGE_SIZE} per page)
+          </p>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => goToPage(safePage - 1)}
+              disabled={safePage === 1}
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              <span>Prev</span>
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+              (pageNum) => (
+                <button
+                  key={pageNum}
+                  type="button"
+                  onClick={() => goToPage(pageNum)}
+                  className={`h-8 min-w-[2rem] rounded-xl px-2.5 text-xs font-bold transition-all ${
+                    pageNum === safePage
+                      ? "bg-teal-700 text-white shadow-sm"
+                      : "border border-slate-200 bg-white text-slate-700 hover:bg-teal-50 hover:text-teal-800"
+                  }`}
+                >
+                  {pageNum}
+                </button>
+              )
+            )}
+
+            <button
+              type="button"
+              onClick={() => goToPage(safePage + 1)}
+              disabled={safePage === totalPages}
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <span>Next</span>
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
 
         {/* Excel Bulk Sync Note */}
         <Reveal delay={80}>
@@ -327,9 +418,9 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                   Bulk Excel Sheet Integration Ready (Dummy Sample Data)
                 </h3>
                 <p className="mt-0.5 text-xs text-slate-600">
-                  Showing {medicines.length} sample medicines with company names
-                  and stock badges. Ready to update directly from your Excel
-                  sheet without showing any prices.
+                  Currently paginated 20-20 across {medicines.length} sample
+                  medicines with company names and stock badges. Ready to update
+                  directly from your Excel sheet without showing any prices.
                 </p>
               </div>
             </div>

@@ -6,7 +6,7 @@ import { Activity, Menu, ShieldCheck, X } from "lucide-react";
 const NAV_ITEMS = [
   { id: "medicine", label: "Medicine" },
   { id: "pharmacist", label: "Pharmacist" },
-  { id: "pharmacist-detail", label: "Pharmacist Detail" },
+  { id: "badges-company", label: "Badges & Company" },
 ];
 
 export function Navbar() {

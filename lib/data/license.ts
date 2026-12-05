@@ -24,8 +24,8 @@ export const DRUG_LICENSE_DETAILS: DrugLicenseInfo = {
   licensingAuthority: "Food Safety & Drug Administration (FSDA), State Licensing Authority",
   validFrom: "01 Apr 2024",
   validUpto: "31 Mar 2029",
-  chiefPharmacistInCharge: "Dr. Arvind Kumar Sharma (Pharm.D, M.Pharm)",
-  chiefPharmacistRegNo: "RPh-UP-48291",
+  chiefPharmacistInCharge: "Amit Saxena (D. Pharma)",
+  chiefPharmacistRegNo: "REG/210622/0024059",
   premisesAddress: "Ground Floor OPD Block & 24×7 Emergency Wing, Jigayasa Hospital Campus",
   complianceStatus: "Active & Verified • Zero-Expiry & 2–8°C Cold Chain Compliant",
 };
