@@ -46,10 +46,9 @@ export function HeroSection({
             </h1>
 
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              View live medicine availability, company/manufacturer names,
-              dosage forms, counter locations, and our registered pharmacist
-              team. Medicine prices are intentionally omitted for clear clinical
-              reference.
+              View live IPD &amp; OPD medicine availability, company/manufacturer
+              names, dosage forms, and our registered pharmacist team. Click any
+              medicine for batch details and sale price.
             </p>
 
             {/* Clean Quick Stats */}

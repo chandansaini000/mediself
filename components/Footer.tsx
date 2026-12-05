@@ -25,9 +25,9 @@ export function Footer() {
               </p>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-slate-500">
-              Official pharmacy portal displaying medicine stock (without
-              prices), registered pharmacists, and verified FSDA Uttar Pradesh
-              drug &amp; Schedule X licenses.
+              Official pharmacy portal displaying live IPD &amp; OPD medicine
+              stock with unit pricing, registered pharmacists, and verified FSDA
+              Uttar Pradesh drug &amp; Schedule X licenses.
             </p>
           </div>
 
@@ -56,8 +56,8 @@ export function Footer() {
             <p className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                Site ID: {DRUG_LICENSE_DETAILS.siteId} • Medicine Pricing
-                Excluded
+                Site ID: {DRUG_LICENSE_DETAILS.siteId} • Live Unit Pricing
+                Displayed
               </span>
             </p>
           </div>

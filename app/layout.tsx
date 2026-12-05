@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Jigayasa Hospital Pharmacy | Live Medicine Inventory & Pharmacists",
   description:
-    "Explore Jigayasa Hospital's real-time medicine inventory (clinical availability without pricing) and meet our 24×7 registered pharmacists with complete profiles and availability schedules.",
+    "Explore Jigayasa Hospital's real-time IPD and OPD medicine inventory with unit sale prices, stock availability, and meet our 24×7 registered pharmacists.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
