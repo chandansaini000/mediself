@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Activity, Menu, ShieldCheck, X } from "lucide-react";
+import Image from "next/image";
+import { Menu, ShieldCheck, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "medicine", label: "Medicine" },
   { id: "pharmacist", label: "Pharmacist" },
-  { id: "badges-company", label: "Badges & Company" },
+  { id: "drug-licenses", label: "Drug Licenses" },
 ];
 
 export function Navbar() {
@@ -42,28 +43,25 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Hospital / Company Name + Badges */}
+        {/* Hospital Logo + Badges */}
         <a href="#top" className="flex items-center gap-3 focus:outline-none">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm">
-            <Activity className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                Jigayasa Hospital
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-600/20">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-beacon" />
-                24×7 Open
-              </span>
-              <span className="hidden items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-700/15 sm:inline-flex">
-                <ShieldCheck className="h-3 w-3 text-teal-700" />
-                Licensed Pharmacy
-              </span>
-            </div>
-            <p className="text-xs text-slate-500">
-              Central Pharmacy &amp; Inventory Portal
-            </p>
+          <Image
+            src="/jigyasa-logo.png"
+            alt="Jigyasa Super Speciality Hospital"
+            width={190}
+            height={52}
+            priority
+            className="h-10 w-auto object-contain sm:h-11"
+          />
+          <div className="hidden items-center gap-1.5 border-l border-slate-200 pl-3 lg:flex">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-600/20">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-beacon" />
+              24×7 Open
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-700/15">
+              <ShieldCheck className="h-3 w-3 text-teal-700" />
+              Licensed Pharmacy
+            </span>
           </div>
         </a>
 

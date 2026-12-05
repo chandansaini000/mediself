@@ -1,4 +1,9 @@
-import { Activity, FileBadge2, MapPin, Phone, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import {
+  FileBadge2,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
 import { DRUG_LICENSE_DETAILS } from "@/lib/data/license";
 
 export function Footer() {
@@ -7,45 +12,53 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white">
-                <Activity className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-base font-bold text-slate-900">
-                  Jigayasa Hospital
-                </p>
-                <p className="text-xs font-medium text-teal-700">
-                  Central Pharmacy &amp; Inventory Portal
-                </p>
-              </div>
+            <div className="space-y-2">
+              <Image
+                src="/jigyasa-logo.png"
+                alt="Jigyasa Super Speciality Hospital"
+                width={185}
+                height={50}
+                className="h-10 w-auto object-contain"
+              />
+              <p className="text-xs font-semibold text-teal-700">
+                {DRUG_LICENSE_DETAILS.pharmacyEntityName}
+              </p>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">
-              Official pharmacy availability showcase displaying medicine stock,
-              company names, badges, pharmacist profiles, and drug license
-              records (sample dummy data).
+            <p className="mt-2.5 text-xs leading-relaxed text-slate-500">
+              Official pharmacy portal displaying medicine stock (without
+              prices), registered pharmacists, and verified FSDA Uttar Pradesh
+              drug &amp; Schedule X licenses.
             </p>
           </div>
 
           <div className="space-y-2 text-xs text-slate-600">
             <p className="font-bold uppercase tracking-wider text-slate-900">
-              Drug License &amp; Pharmacy Helpdesk
+              Official Drug License &amp; Premises
             </p>
             <p className="flex items-center gap-2">
               <FileBadge2 className="h-4 w-4 shrink-0 text-teal-600" />
-              <span>{DRUG_LICENSE_DETAILS.retailLicenseForm20}</span>
+              <span className="font-mono">
+                Form 20: {DRUG_LICENSE_DETAILS.licenses[0].licenceNo} • Form 21:{" "}
+                {DRUG_LICENSE_DETAILS.licenses[1].licenceNo}
+              </span>
             </p>
             <p className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-teal-600" />
+              <FileBadge2 className="h-4 w-4 shrink-0 text-teal-600" />
+              <span className="font-mono">
+                Form 20F (Schedule X):{" "}
+                {DRUG_LICENSE_DETAILS.licenses[2].licenceNo}
+              </span>
+            </p>
+            <p className="flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
               <span>{DRUG_LICENSE_DETAILS.premisesAddress}</span>
             </p>
             <p className="flex items-center gap-2">
-              <Phone className="h-4 w-4 shrink-0 text-teal-600" />
-              <span>OPD Ext. 201 / 24×7 Emergency Ext. 108</span>
-            </p>
-            <p className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-              <span>Medicine Pricing Excluded</span>
+              <span>
+                Site ID: {DRUG_LICENSE_DETAILS.siteId} • Medicine Pricing
+                Excluded
+              </span>
             </p>
           </div>
 
@@ -65,8 +78,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#badges-company" className="hover:text-teal-700">
-                  Badges &amp; Company
+                <a href="#drug-licenses" className="hover:text-teal-700">
+                  Drug Licenses
                 </a>
               </li>
             </ul>
@@ -74,8 +87,11 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-5 text-xs text-slate-400 sm:flex-row">
-          <p>Jigayasa Hospital Pharmacy • Sample Dummy Inventory</p>
-          <p>Ready for Bulk Excel Sheet Update</p>
+          <p>
+            {DRUG_LICENSE_DETAILS.pharmacyEntityName} •{" "}
+            {DRUG_LICENSE_DETAILS.constitutionAndAuthorisedPerson}
+          </p>
+          <p>Verified via {DRUG_LICENSE_DETAILS.statePortal}</p>
         </div>
       </div>
     </footer>

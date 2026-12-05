@@ -87,7 +87,7 @@ export function InventorySection({ medicines }: InventorySectionProps) {
   };
 
   return (
-    <section id="medicine" className="scroll-mt-24 py-14 sm:py-16 lg:py-20">
+    <section id="medicine" className="scroll-mt-24 py-14 sm:py-16 lg:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <Reveal>
@@ -117,11 +117,10 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                 <button
                   type="button"
                   onClick={() => setViewMode("table")}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-                    viewMode === "table"
-                      ? "bg-teal-700 text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${viewMode === "table"
+                    ? "bg-teal-700 text-white shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
+                    }`}
                 >
                   <TableProperties className="h-3.5 w-3.5" />
                   <span>Table</span>
@@ -129,11 +128,10 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                 <button
                   type="button"
                   onClick={() => setViewMode("grid")}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-                    viewMode === "grid"
-                      ? "bg-teal-700 text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${viewMode === "grid"
+                    ? "bg-teal-700 text-white shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
+                    }`}
                 >
                   <LayoutGrid className="h-3.5 w-3.5" />
                   <span>Cards</span>
@@ -206,11 +204,10 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                               {med.category}
                             </span>
                             <span
-                              className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                                med.rxRequired
-                                  ? "bg-slate-900 text-white"
-                                  : "bg-slate-100 text-slate-600"
-                              }`}
+                              className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${med.rxRequired
+                                ? "bg-slate-900 text-white"
+                                : "bg-slate-100 text-slate-600"
+                                }`}
                             >
                               {med.rxRequired ? "Rx" : "OTC"}
                             </span>
@@ -289,11 +286,10 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                           </span>
                         )}
                         <span
-                          className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
-                            med.rxRequired
-                              ? "bg-slate-900 text-white"
-                              : "bg-slate-100 text-slate-700"
-                          }`}
+                          className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${med.rxRequired
+                            ? "bg-slate-900 text-white"
+                            : "bg-slate-100 text-slate-700"
+                            }`}
                         >
                           {med.rxRequired ? "Rx" : "OTC"}
                         </span>
@@ -383,11 +379,10 @@ export function InventorySection({ medicines }: InventorySectionProps) {
                   key={pageNum}
                   type="button"
                   onClick={() => goToPage(pageNum)}
-                  className={`h-8 min-w-[2rem] rounded-xl px-2.5 text-xs font-bold transition-all ${
-                    pageNum === safePage
-                      ? "bg-teal-700 text-white shadow-sm"
-                      : "border border-slate-200 bg-white text-slate-700 hover:bg-teal-50 hover:text-teal-800"
-                  }`}
+                  className={`h-8 min-w-[2rem] rounded-xl px-2.5 text-xs font-bold transition-all ${pageNum === safePage
+                    ? "bg-teal-700 text-white shadow-sm"
+                    : "border border-slate-200 bg-white text-slate-700 hover:bg-teal-50 hover:text-teal-800"
+                    }`}
                 >
                   {pageNum}
                 </button>
@@ -406,26 +401,7 @@ export function InventorySection({ medicines }: InventorySectionProps) {
           </div>
         </div>
 
-        {/* Excel Bulk Sync Note */}
-        <Reveal delay={80}>
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-teal-200/80 bg-teal-50/50 p-5 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white">
-                <FileSpreadsheet className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-slate-900">
-                  Bulk Excel Sheet Integration Ready (Dummy Sample Data)
-                </h3>
-                <p className="mt-0.5 text-xs text-slate-600">
-                  Currently paginated 20-20 across {medicines.length} sample
-                  medicines with company names and stock badges. Ready to update
-                  directly from your Excel sheet without showing any prices.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+
       </div>
 
       {/* Medicine Detail Modal */}

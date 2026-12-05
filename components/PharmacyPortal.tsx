@@ -5,7 +5,7 @@ import { ArrowUp } from "lucide-react";
 import type { DrugLicenseInfo } from "@/lib/data/license";
 import type { MedicineItem } from "@/lib/data/medicines";
 import type { PharmacistProfile } from "@/lib/data/pharmacists";
-import { BadgesCompanySection } from "./BadgesCompanySection";
+import { DrugLicensesSection } from "./DrugLicensesSection";
 import { Footer } from "./Footer";
 import { HeroSection } from "./HeroSection";
 import { InventorySection } from "./InventorySection";
@@ -48,7 +48,7 @@ export function PharmacyPortal({
 
         <PharmacistProfilesSection pharmacists={pharmacists} />
 
-        <BadgesCompanySection medicines={medicines} license={license} />
+        <DrugLicensesSection license={license} />
       </main>
 
       <Footer />

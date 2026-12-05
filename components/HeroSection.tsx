@@ -3,7 +3,6 @@
 import {
   BadgeCheck,
   Building2,
-  CalendarCheck,
   FileBadge2,
   MapPin,
   ShieldCheck,
@@ -39,7 +38,7 @@ export function HeroSection({
           <div className="lg:col-span-7 animate-fade-slide-up">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-teal-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-teal-800 shadow-sm">
               <Building2 className="h-3.5 w-3.5 text-teal-700" />
-              <span>{license.hospitalLegalName}</span>
+              <span>{license.pharmacyEntityName}</span>
             </div>
 
             <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
@@ -104,7 +103,7 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right: Drug License Details Card */}
+          {/* Right: Real Drug License Details Card */}
           <div className="lg:col-span-5 animate-fade-slide-up">
             <div className="rounded-2xl border border-teal-900/15 bg-white p-5 shadow-sm sm:p-6">
               <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
@@ -114,10 +113,14 @@ export function HeroSection({
                   </div>
                   <div>
                     <h2 className="text-base font-bold text-slate-900">
-                      Drug License &amp; Pharmacy Registration
+                      Official Drug &amp; Narcotics Licenses
                     </h2>
                     <p className="text-xs text-slate-500">
-                      {license.pharmacyUnitName}
+                      Site ID:{" "}
+                      <span className="font-mono font-semibold text-slate-700">
+                        {license.siteId}
+                      </span>{" "}
+                      • {license.constitutionAndAuthorisedPerson}
                     </p>
                   </div>
                 </div>
@@ -127,62 +130,47 @@ export function HeroSection({
                 </span>
               </div>
 
-              <dl className="mt-4 space-y-2.5 text-xs">
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <dt className="font-semibold text-slate-500">
-                    Retail Drug License (Form 20)
-                  </dt>
-                  <dd className="mt-0.5 font-mono font-semibold text-slate-900">
-                    {license.retailLicenseForm20}
-                  </dd>
-                </div>
-
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <dt className="font-semibold text-slate-500">
-                    Biologicals &amp; Schedule C/C1 (Form 21)
-                  </dt>
-                  <dd className="mt-0.5 font-mono font-semibold text-slate-900">
-                    {license.retailLicenseForm21}
-                  </dd>
-                </div>
-
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <dt className="font-semibold text-slate-500">
-                      Hospital Bulk Store
-                    </dt>
-                    <dd className="mt-0.5 font-mono text-[11px] font-semibold text-slate-900">
-                      {license.hospitalStoreLicense}
-                    </dd>
+              <div className="mt-4 space-y-2.5 text-xs">
+                {license.licenses.map((lic) => (
+                  <div
+                    key={lic.licenceNo}
+                    className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200/70"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                      <span className="font-bold text-teal-800">
+                        {lic.formTitle} ({lic.ruleReference})
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold text-slate-500">
+                        Valid till {lic.validityDate}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 font-mono text-xs font-bold text-slate-900">
+                      {lic.licenceNo}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      {lic.scope}
+                    </p>
                   </div>
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <dt className="font-semibold text-slate-500">
-                      Schedule H1 &amp; X Permit
-                    </dt>
-                    <dd className="mt-0.5 font-mono text-[11px] font-semibold text-slate-900">
-                      {license.narcoticScheduleXPermit}
-                    </dd>
-                  </div>
-                </div>
+                ))}
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-slate-600">
                   <span className="flex items-center gap-1.5">
-                    <CalendarCheck className="h-3.5 w-3.5 text-teal-700" />
-                    Valid: <strong className="text-slate-900">{license.validFrom} – {license.validUpto}</strong>
-                  </span>
-                  <span className="flex items-center gap-1.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                    Reg: <strong className="font-mono text-slate-900">{license.chiefPharmacistRegNo}</strong>
+                    In-Charge:{" "}
+                    <strong className="text-slate-900">
+                      {license.pharmacistInChargeName}
+                    </strong>
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-600">
+                    Reg: {license.pharmacistInChargeRegNo}
                   </span>
                 </div>
 
                 <div className="flex items-start gap-1.5 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                  <span>
-                    {license.licensingAuthority} • {license.premisesAddress}
-                  </span>
+                  <span>{license.premisesAddress}</span>
                 </div>
-              </dl>
+              </div>
             </div>
           </div>
         </div>

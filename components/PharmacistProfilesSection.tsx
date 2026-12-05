@@ -36,7 +36,7 @@ export function PharmacistProfilesSection({
   return (
     <section
       id="pharmacist"
-      className="scroll-mt-24 border-t border-slate-200/80 bg-slate-50/70 py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-24 border-t border-slate-200/80 bg-slate-50/70 py-14 sm:py-16 lg:py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
