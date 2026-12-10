@@ -259,11 +259,7 @@ export function MedicineDetailsSection({
                 </div>
               </section>
 
-<<<<<<< HEAD
-              <div className="grid gap-3 sm:grid-cols-2">
-=======
               <div className="grid">
->>>>>>> 8b84a043ce0f0c2c0d8fe8c7982b65a0fc282b8d
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                   <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     <IndianRupee className="h-3.5 w-3.5" />
@@ -279,24 +275,6 @@ export function MedicineDetailsSection({
                     Per unit; range reflects batches in the report
                   </p>
                 </div>
-<<<<<<< HEAD
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                  <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                    <IndianRupee className="h-3.5 w-3.5" />
-                    Selling Price
-                  </p>
-                  <p className="mt-2 text-lg font-extrabold text-teal-900">
-                    {formatPriceRange(
-                      activeMedicine.priceMin,
-                      activeMedicine.priceMax
-                    )}
-                  </p>
-                  <p className="mt-1 text-[11px] text-emerald-800">
-                    Per unit; GST {activeMedicine.gstRate}%
-                  </p>
-                </div>
-=======
->>>>>>> 8b84a043ce0f0c2c0d8fe8c7982b65a0fc282b8d
               </div>
 
               <button
