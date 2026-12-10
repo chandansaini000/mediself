@@ -2,6 +2,7 @@ import Image from "next/image";
 import {
   FileBadge2,
   MapPin,
+  Phone,
   ShieldCheck,
 } from "lucide-react";
 import { DRUG_LICENSE_DETAILS } from "@/lib/data/license";
@@ -83,6 +84,13 @@ export function Footer() {
                 </a>
               </li>
             </ul>
+            <a
+              href="tel:7900903333"
+              className="inline-flex items-center gap-2 pt-2 font-bold text-teal-800 hover:text-teal-900"
+            >
+              <Phone className="h-4 w-4" />
+              7900903333
+            </a>
           </div>
         </div>
 

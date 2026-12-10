@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Menu, ShieldCheck, X } from "lucide-react";
+import { Menu, Phone, ShieldCheck, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "medicine", label: "Medicine" },
@@ -86,15 +86,37 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 md:hidden"
+        <a
+          href="tel:7900903333"
+          aria-label="Call 7900903333"
+          className="hidden h-10 items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3 text-sm font-bold text-teal-800 transition hover:bg-teal-100 md:inline-flex"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <Phone className="h-4 w-4" />
+          <span className="hidden lg:inline">7900903333</span>
+        </a>
+
+        {/* Mobile Menu Button */}
+        <div className="flex items-center gap-2 md:hidden">
+          <a
+            href="tel:7900903333"
+            aria-label="Call 7900903333"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-800"
+          >
+            <Phone className="h-4 w-4" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
@@ -115,6 +137,13 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
+            <a
+              href="tel:7900903333"
+              className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-teal-800 hover:bg-teal-50"
+            >
+              <Phone className="h-4 w-4" />
+              Call 7900903333
+            </a>
           </div>
         </div>
       )}
