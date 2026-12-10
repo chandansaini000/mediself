@@ -1,4 +1,5 @@
 import rawMedicines from "./medicines.json";
+import rawPurchasePrices from "./medicine-purchase-prices.json";
 
 export type MedicineCategory =
   | "General Medicine"
@@ -61,6 +62,8 @@ export interface MedicineItem {
   saleRate: number;
   priceMin: number;
   priceMax: number;
+  purchasePriceMin?: number;
+  purchasePriceMax?: number;
   gstRate: number;
   hsnCode: string;
 }
@@ -82,7 +85,17 @@ export const MEDICINE_CATEGORIES: MedicineCategory[] = [
 
 type RawMedicineRecord = Omit<
   MedicineItem,
-  "maxCapacity" | "unitLabel" | "counterLocation" | "indication"
+  | "maxCapacity"
+  | "unitLabel"
+  | "counterLocation"
+  | "indication"
+  | "purchasePriceMin"
+  | "purchasePriceMax"
+>;
+
+const purchasePrices = rawPurchasePrices as Record<
+  string,
+  { min: number; max: number }
 >;
 
 function formatCounterLocation(counters: PharmacyCounter[]): string {
@@ -103,6 +116,8 @@ export const MEDICINES_DATA: MedicineItem[] = (
   rawMedicines as RawMedicineRecord[]
 ).map((item) => ({
   ...item,
+  purchasePriceMin: purchasePrices[item.id]?.min,
+  purchasePriceMax: purchasePrices[item.id]?.max,
   maxCapacity:
     item.availableUnits > 0
       ? Math.max(50, Math.ceil(item.availableUnits / 50) * 50)

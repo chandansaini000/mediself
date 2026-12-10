@@ -6,6 +6,7 @@ import { Menu, ShieldCheck, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "medicine", label: "Medicine" },
+  { id: "medicine-details", label: "Medicine Detail" },
   { id: "pharmacist", label: "Pharmacist" },
   { id: "drug-licenses", label: "Drug Licenses" },
 ];
@@ -65,7 +66,7 @@ export function Navbar() {
           </div>
         </a>
 
-        {/* Exactly 3 Navigation Options */}
+        {/* Primary Navigation */}
         <nav className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 p-1 md:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -96,7 +97,7 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer (3 options only) */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden animate-fade-slide-up">
           <div className="flex flex-col gap-1">
