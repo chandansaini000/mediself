@@ -9,6 +9,7 @@ import { DrugLicensesSection } from "./DrugLicensesSection";
 import { Footer } from "./Footer";
 import { HeroSection } from "./HeroSection";
 import { InventorySection } from "./InventorySection";
+import { MedicineDetailsSection } from "./MedicineDetailsSection";
 import { Navbar } from "./Navbar";
 import { PharmacistProfilesSection } from "./PharmacistProfilesSection";
 
@@ -45,6 +46,8 @@ export function PharmacyPortal({
         />
 
         <InventorySection medicines={medicines} />
+
+        <MedicineDetailsSection medicines={medicines} />
 
         <PharmacistProfilesSection pharmacists={pharmacists} />
 
