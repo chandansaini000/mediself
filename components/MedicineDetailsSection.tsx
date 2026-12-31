@@ -93,7 +93,7 @@ export function MedicineDetailsSection({
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-600">
               Search the medicine name or company, then open an item to view
-              its category, badges, and price.
+              its category, badges, and prices.
             </p>
           </div>
 
